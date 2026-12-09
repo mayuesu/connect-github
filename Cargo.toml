@@ -1,0 +1,24 @@
+[package]
+name = "connect-github"
+version = "1.4.0"
+edition = "2021"
+authors = ["白乌龟 <3147184593@qq.com>"]
+license = "MIT"
+description = "connect-github：不用梯子也能用 GitHub（搜索 / 读 README / 翻源码 / 上传项目）"
+
+[dependencies]
+eframe = { version = "0.28", default-features = false, features = ["default_fonts", "wgpu"] }
+ureq = { version = "2.10", default-features = true }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+strip = true
+
+# 关键：让依赖的 build script 用默认优化编译
+# 否则 release 的 opt-level=z / lto 会传染给 build script，在 GNU 目标下生成
+# 加载时报 0xc0000139 (STATUS_ENTRYPOINT_NOT_FOUND) 的可执行文件
+[profile.release.build-override]
+opt-level = 0
+codegen-units = 16
+debug = false
