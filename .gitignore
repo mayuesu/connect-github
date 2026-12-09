@@ -5,6 +5,7 @@
 # 本地打包/分发
 dist/
 *.exe
+!bin/connect-github.exe
 *.bmp
 
 # 编辑器
